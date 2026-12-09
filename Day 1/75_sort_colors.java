@@ -1,3 +1,5 @@
+// 75. Sort Colors - Counting Sort Algorithm
+
 class Solution {
     public void sortColors(int[] nums) {
         int idx=0,c0=0,c1=0,c2=0;
@@ -12,6 +14,33 @@ class Solution {
         while(c2>0) { nums[idx++]=2;c2--; }
     }
 }
+
+// 75. Sort Colors - Dutch National Flag Algorithm
+
+class Solution {
+    public void swap(int nums[],int s,int e){
+        int temp = nums[s];
+        nums[s]=nums[e];
+        nums[e]=temp;
+    }
+    public void sortColors(int[] nums) {
+        int l=0,mid=0,h=nums.length-1;
+        while(mid<=h){
+            if(nums[mid]==0){
+                swap(nums,l,mid);
+                l++;
+                mid++;
+            }
+            else if(nums[mid]==1) mid++;
+            else{
+                swap(nums,mid,h);
+                h--;
+            }
+        }
+    }
+}
+
+
 /* 
 //Brute Force
 class Solution {
