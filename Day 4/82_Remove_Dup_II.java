@@ -1,32 +1,26 @@
-/**
- * Definition for singly-linked list.
- * public class ListNode {
- *     int val;
- *     ListNode next;
- *     ListNode() {}
- *     ListNode(int val) { this.val = val; }
- *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
- * }
- */
 class Solution {
-    public ListNode deleteDuplicates(ListNode head) {
-        if(head == null) return null;
-        ListNode dummy = new ListNode(0);
+    public ListNode reverseBetween(ListNode head, int left, int right) {
+       ListNode dummy = new ListNode(0);
         dummy.next = head;
-        ListNode slow = dummy;
-        ListNode fast = head;
-        while(fast != null) {
-            if(fast.next != null && fast.val == fast.next.val) {
-                int duplicate = fast.val;
-                while(fast != null && fast.val == duplicate)
-                    fast = fast.next;
-                slow.next = fast;
-            }
-            else {
-                slow = slow.next;
-                fast = fast.next;
-            }
+        ListNode leftPrev = dummy;
+
+        ListNode curr = head;
+
+        for(int i = 0; i < left - 1; i++) {
+            curr = curr.next;
+            leftPrev = leftPrev.next;
         }
+        ListNode subListHead = curr;
+
+        ListNode prev = null;
+        for(int i = 0; i < right - left + 1; i++) {
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        leftPrev.next = prev;
+        subListHead.next = curr;
         return dummy.next;
     }
 }
