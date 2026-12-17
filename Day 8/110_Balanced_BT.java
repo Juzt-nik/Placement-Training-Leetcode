@@ -1,4 +1,5 @@
-    public boolean isBalanced(TreeNode root) {
+class Solution{ 
+ public boolean isBalanced(TreeNode root) {
         return balanced(root) != -1;
     }
     public int balanced(TreeNode root){
